@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DarkWorld 4.0</title>
+  <style>
+    body { margin: 0; background: black; color: #0f0; font-family: monospace; overflow: hidden; }
+    .centered { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; }
+    input, button { padding: 10px; font-size: 1.2em; background: black; border: 2px solid #0f0; color: #0f0; margin-top: 10px; }
+    .hidden { display: none; }
+    .file-list, .file-content, .chat, .downloads { border: 1px solid #0f0; padding: 10px; margin: 10px; background: rgba(0,0,0,0.7); }
+    .file { cursor: pointer; text-decoration: underline; }
+    .chat { height: 200px; overflow-y: auto; }
+    .chat-input { width: calc(100% - 22px); }
+    .download-btn { color: cyan; cursor: pointer; text-decoration: underline; }
+    .alert-screen, .hack-progress { position: fixed; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; flex-direction: column; font-size: 2em; display: none; z-index: 9999; }
+    .alert-screen { background: red; color: white; }
+    .hack-progress { background: black; color: lime; }
+    .ip-tracker { position: fixed; bottom: 10px; left: 10px; font-size: 0.8em; }
+    .online-counter { position: fixed; top: 10px; right: 10px; font-size: 1em; }
+  </style>
+</head>
+<body>
+
+<div class="centered" id="loginScreen">
+  <h1>Enter Access Code</h1>
+  <input type="text" id="accessCode" placeholder="Access Code">
+  <button onclick="verifyCode()">Enter</button>
+</div>
+
+<div class="centered hidden" id="usernameScreen">
+  <h1>Enter Username</h1>
+  <input type="text" id="usernameInput" placeholder="Username">
+  <button onclick="enterDarkWorld()">Proceed</button>
+</div>
+
+<div class="hidden" id="mainContent">
+  <h1>🕶️ Welcome to DarkWorld 4.0 🕶️</h1>
+  <div class="online-counter">👥 Anonymous Hackers Online: <span id="userCount">1024</span></div>
+
+  <div class="downloads">
+    <h2>Downloads</h2>
+    <div class="download-btn" onclick="startHackSequence()">Download Assassination Contracts.pdf</div>
+    <div class="download-btn" onclick="startHackSequence()">Download CIA UFO Reports.zip</div>
+    <div class="download-btn" onclick="startHackSequence()">Download Black Market Organs.docx</div>
+  </div>
+
+  <div class="file-list">
+    <h2>Secret Files</h2>
+    <div class="file" onclick="showFile('file1')">Hidden Bitcoin Wallets</div>
+    <div class="file" onclick="showFile('file2')">Murder Theories</div>
+    <div class="file" onclick="showFile('file3')">Drug Trafficking Routes</div>
+  </div>
+  <div class="file-content" id="fileContent"></div>
+
+  <div class="chat" id="chatBox">
+    <p><em>Welcome to DarkWorld Chat. Type carefully...</em></p>
+  </div>
+  <input type="text" class="chat-input" id="chatInput" placeholder="Type a message..." onkeypress="sendMessage(event)">
+</div>
+
+<div class="alert-screen" id="alertScreen">
+  🚨 HACK ALERT 🚨<br>
+  FBI TRACE INITIATED<br>
+  Auto-closing in <span id="countdown">10</span> seconds...
+</div>
+
+<div class="hack-progress" id="hackProgress">
+  Hacking Progress: <span id="progress">0%</span>
+</div>
+
+<div class="ip-tracker" id="ipTracker">Tracing IP: 192.168.0.1 → 10.0.0.5 → 203.0.113.42...</div>
+
+<script>
+  let username = '';
+  let countdownTimer;
+
+  function verifyCode() {
+    const code = document.getElementById('accessCode').value.trim().toLowerCase();
+    if (code === 'darkworld') {
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.getElementById('usernameScreen').classList.remove('hidden');
+    } else {
+      document.getElementById('alertScreen').style.display = 'flex';
+      startCountdown();
+    }
+  }
+
+  function enterDarkWorld() {
+    username = document.getElementById('usernameInput').value.trim();
+    if (username === '') {
+      alert('Enter a valid username');
+      return;
+    }
+    document.getElementById('usernameScreen').classList.add('hidden');
+    document.getElementById('mainContent').classList.remove('hidden');
+    setInterval(() => {
+      const randomIP = `${Math.floor(Math.random()*255)}.${Math.floor(Math.random()*255)}.${Math.floor(Math.random()*255)}.${Math.floor(Math.random()*255)}`;
+      document.getElementById('ipTracker').textContent = `Tracing IP: ${randomIP}...`;
+    }, 2000);
+  }
+
+  function showFile(fileName) {
+    const files = {
+      'file1': 'Wallets:\\n1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa\\n3J98t1WpEZ73CNmQviecrnyiWrnqRhWNLy',
+      'file2': 'Theories:\\n- Politician Setup\\n- Government Distraction\\n- Deep Web Cult Ritual',
+      'file3': 'Routes:\\n- Columbia > Panama > Miami\\n- Myanmar > India > Europe'
+    };
+    document.getElementById('fileContent').textContent = files[fileName] || 'File not found.';
+  }
+
+  function sendMessage(event) {
+    if (event.key === 'Enter') {
+      const msg = document.getElementById('chatInput').value.trim();
+      if (msg !== '') {
+        const chatBox = document.getElementById('chatBox');
+        const p = document.createElement('p');
+        p.innerHTML = `<strong>${username}:</strong> ${msg}`;
+        chatBox.appendChild(p);
+        document.getElementById('chatInput').value = '';
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }
+    }
+  }
+
+  function startHackSequence() {
+    document.getElementById('hackProgress').style.display = 'flex';
+    let progress = 0;
+    const interval = setInterval(() => {
+      progress += 10;
+      document.getElementById('progress').textContent = `${progress}%`;
+      if (progress >= 100) {
+        clearInterval(interval);
+        document.getElementById('hackProgress').style.display = 'none';
+        document.getElementById('alertScreen').style.display = 'flex';
+        startCountdown();
+      }
+    }, 500);
+  }
+
+  function startCountdown() {
+    let count = 10;
+    document.getElementById('countdown').textContent = count;
+    countdownTimer = setInterval(() => {
+      count--;
+      document.getElementById('countdown').textContent = count;
+      if (count <= 0) {
+        clearInterval(countdownTimer);
+        window.close();
+      }
+    }, 1000);
+  }
+</script>
+
+</body>
+</html>
